@@ -2,7 +2,26 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useState } from "react";
 import { useCart } from "../context/CartContext";
+
+const LOCAL_SHIPPING = 6;
+const INTERNATIONAL_SHIPPING = 15; // TEMP: change when MMBM confirms international rate
+
+const shippingCountries = [
+  { code: "GB", name: "United Kingdom" },
+  { code: "NG", name: "Nigeria" },
+  { code: "US", name: "United States" },
+  { code: "CA", name: "Canada" },
+  { code: "IE", name: "Ireland" },
+  { code: "FR", name: "France" },
+  { code: "DE", name: "Germany" },
+  { code: "ES", name: "Spain" },
+  { code: "IT", name: "Italy" },
+  { code: "NL", name: "Netherlands" },
+  { code: "BE", name: "Belgium" },
+  { code: "AU", name: "Australia" },
+];
 
 export default function CartPage() {
   const {
@@ -13,19 +32,32 @@ export default function CartPage() {
     clearCart,
   } = useCart();
 
-  const total = cart.reduce(
+  const [shippingCountry, setShippingCountry] = useState("GB");
+  const [isCheckingOut, setIsCheckingOut] = useState(false);
+
+  const subtotal = cart.reduce(
     (sum, item) => sum + item.price * item.quantity,
     0
   );
 
+  const shippingFee =
+    shippingCountry === "GB" || shippingCountry === "NG"
+      ? LOCAL_SHIPPING
+      : INTERNATIONAL_SHIPPING;
+
+  const total = subtotal + shippingFee;
+
   async function handleCheckout() {
     try {
+      setIsCheckingOut(true);
+
       const response = await fetch("/api/checkout", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
+          shippingCountry,
           items: cart.map((item) => ({
             slug: item.slug,
             color: item.color,
@@ -44,25 +76,29 @@ export default function CartPage() {
 
       if (data.url) {
         window.location.href = data.url;
+        return;
       }
+
+      throw new Error("Stripe did not return a checkout URL.");
     } catch (error) {
       console.error(error);
       alert("Unable to start checkout. Please try again.");
+      setIsCheckingOut(false);
     }
   }
 
   return (
-    <main className="min-h-screen bg-white px-6 py-10 text-black">
+    <main className="min-h-screen bg-white px-5 py-10 text-black sm:px-6">
       <div className="mx-auto max-w-6xl">
         <Link
-          href="/"
-          className="text-sm font-bold uppercase tracking-[0.2em]"
+          href="/#shop"
+          className="text-xs font-bold uppercase tracking-[0.2em] text-zinc-600 transition hover:text-black"
         >
           ← Continue Shopping
         </Link>
 
         <div className="mt-8 flex items-end justify-between gap-6">
-          <h1 className="text-4xl font-black uppercase sm:text-5xl">
+          <h1 className="text-3xl font-black uppercase tracking-[-0.03em] sm:text-5xl">
             Shopping Cart
           </h1>
 
@@ -70,7 +106,7 @@ export default function CartPage() {
             <button
               type="button"
               onClick={clearCart}
-              className="text-xs font-bold uppercase tracking-[0.15em] underline"
+              className="text-xs font-bold uppercase tracking-[0.15em] text-zinc-500 transition hover:text-black"
             >
               Clear Cart
             </button>
@@ -78,12 +114,12 @@ export default function CartPage() {
         </div>
 
         {cart.length === 0 ? (
-          <div className="mt-12 border-t pt-10">
+          <div className="mt-12 border-t border-zinc-200 pt-10">
             <p className="text-zinc-500">Your cart is empty.</p>
 
             <Link
-              href="/"
-              className="mt-6 inline-block rounded-full bg-black px-7 py-4 text-sm font-bold uppercase tracking-[0.15em] text-white"
+              href="/#shop"
+              className="mt-6 inline-block rounded-full bg-black px-7 py-4 text-sm font-bold uppercase tracking-[0.15em] text-white transition hover:bg-zinc-800"
             >
               Shop Collection
             </Link>
@@ -97,35 +133,29 @@ export default function CartPage() {
                 return (
                   <div
                     key={`${item.slug}-${item.color}-${item.size}-${item.gender}`}
-                    className="grid gap-6 border-b py-7 sm:grid-cols-[120px_1fr_auto] sm:items-center"
+                    className="grid gap-6 border-b border-zinc-200 py-7 sm:grid-cols-[120px_1fr_auto] sm:items-center"
                   >
                     <Image
                       src={item.image}
                       alt={item.name}
                       width={120}
                       height={120}
-                      className="h-28 w-28 rounded-lg object-contain"
+                      className="h-28 w-28 rounded-xl bg-zinc-50 object-contain"
                     />
 
                     <div>
-                      <h2 className="text-xl font-bold">
+                      <h2 className="text-lg font-black uppercase sm:text-xl">
                         {item.name}
                       </h2>
 
-                      <p className="mt-2 text-sm text-zinc-500">
-                        Colour: {item.color}
-                      </p>
+                      <div className="mt-3 space-y-1 text-sm text-zinc-500">
+                        <p>Gender: {item.gender}</p>
+                        <p>Colour: {item.color}</p>
+                        <p>Size: {item.size}</p>
+                      </div>
 
-                      <p className="text-sm text-zinc-500">
-                        Size: {item.size}
-                      </p>
-
-                      <p className="text-sm text-zinc-500">
-                        Gender: {item.gender}
-                      </p>
-
-                      <p className="mt-3 font-bold">
-                        £{item.price}
+                      <p className="mt-4 font-black">
+                        £{item.price.toFixed(2)}
                       </p>
 
                       <button
@@ -138,7 +168,7 @@ export default function CartPage() {
                             item.gender
                           )
                         }
-                        className="mt-4 text-xs font-bold uppercase tracking-[0.15em] underline"
+                        className="mt-4 text-xs font-bold uppercase tracking-[0.15em] text-zinc-500 transition hover:text-black"
                       >
                         Remove
                       </button>
@@ -183,8 +213,8 @@ export default function CartPage() {
                         </button>
                       </div>
 
-                      <p className="text-xl font-black">
-                        £{lineTotal}
+                      <p className="text-lg font-black sm:text-xl">
+                        £{lineTotal.toFixed(2)}
                       </p>
                     </div>
                   </div>
@@ -192,28 +222,84 @@ export default function CartPage() {
               })}
             </div>
 
-            <div className="mt-10 ml-auto max-w-md border-t pt-8">
-              <div className="flex items-center justify-between">
-                <h2 className="text-2xl font-black uppercase">
-                  Total
-                </h2>
+            <div className="mt-10 ml-auto max-w-md">
+              <div className="rounded-2xl border border-zinc-200 p-6">
+                <div>
+                  <label
+                    htmlFor="shippingCountry"
+                    className="text-xs font-black uppercase tracking-[0.18em] text-zinc-500"
+                  >
+                    Delivery Country
+                  </label>
 
-                <p className="text-3xl font-black">
-                  £{total}
+                  <select
+                    id="shippingCountry"
+                    value={shippingCountry}
+                    onChange={(event) =>
+                      setShippingCountry(event.target.value)
+                    }
+                    className="mt-3 w-full rounded-xl border border-zinc-300 bg-white px-4 py-3 text-sm font-semibold outline-none transition focus:border-black"
+                  >
+                    {shippingCountries.map((country) => (
+                      <option key={country.code} value={country.code}>
+                        {country.name}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div className="mt-7 space-y-4 border-t border-zinc-200 pt-6">
+                  <div className="flex items-center justify-between text-sm">
+                    <span className="text-zinc-500">Subtotal</span>
+                    <span className="font-bold">
+                      £{subtotal.toFixed(2)}
+                    </span>
+                  </div>
+
+                  <div className="flex items-center justify-between text-sm">
+                    <span className="text-zinc-500">
+                      {shippingCountry === "GB" ||
+                      shippingCountry === "NG"
+                        ? "Standard Shipping"
+                        : "International Shipping"}
+                    </span>
+
+                    <span className="font-bold">
+                      £{shippingFee.toFixed(2)}
+                    </span>
+                  </div>
+
+                  <div className="flex items-center justify-between border-t border-zinc-200 pt-5">
+                    <h2 className="text-xl font-black uppercase">
+                      Total
+                    </h2>
+
+                    <p className="text-2xl font-black">
+                      £{total.toFixed(2)}
+                    </p>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={handleCheckout}
+                  disabled={isCheckingOut}
+                  className={`mt-7 w-full rounded-full px-8 py-4 text-sm font-black uppercase tracking-[0.18em] text-white transition ${
+                    isCheckingOut
+                      ? "cursor-wait bg-zinc-500"
+                      : "bg-black hover:bg-zinc-800"
+                  }`}
+                >
+                  {isCheckingOut
+                    ? "Preparing Checkout..."
+                    : "Secure Checkout"}
+                </button>
+
+                <p className="mt-4 text-center text-xs leading-5 text-zinc-500">
+                  Your full delivery address and contact details will be
+                  collected securely at checkout.
                 </p>
               </div>
-
-              <button
-                type="button"
-                onClick={handleCheckout}
-                className="mt-8 w-full rounded-full bg-black px-8 py-5 text-sm font-bold uppercase tracking-[0.2em] text-white transition hover:bg-zinc-800"
-              >
-                Checkout
-              </button>
-
-              <p className="mt-4 text-center text-xs text-zinc-500">
-                Shipping and taxes will be calculated at checkout.
-              </p>
             </div>
           </>
         )}
