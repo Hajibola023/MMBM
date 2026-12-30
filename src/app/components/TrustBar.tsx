@@ -1,40 +1,43 @@
-import { ShieldCheck, Truck, Star } from "lucide-react";
+import { ShieldCheck, Star, Truck } from "lucide-react";
+
+const items = [
+  {
+    icon: ShieldCheck,
+    title: "Secure Checkout",
+    text: "Safe payments powered by Stripe",
+  },
+  {
+    icon: Truck,
+    title: "Worldwide Shipping",
+    text: "Fast delivery across the globe",
+  },
+  {
+    icon: Star,
+    title: "Premium Quality",
+    text: "Designed for creators and hustlers",
+  },
+];
 
 export default function TrustBar() {
   return (
-    <section className="border-y border-zinc-200 bg-white py-8">
-      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-8 px-6 text-center md:flex-row">
-
-        <div className="flex items-center gap-3">
-          <ShieldCheck className="h-7 w-7" />
-          <div>
-            <h3 className="font-bold">Secure Checkout</h3>
-            <p className="text-sm text-zinc-500">
-              Safe payments powered by Stripe
-            </p>
+    <section className="border-b border-zinc-200 bg-white py-5 text-black md:py-7">
+      <div className="mx-auto grid max-w-7xl grid-cols-3 gap-3 px-3.5 sm:px-6 md:gap-5">
+        {items.map(({ icon: Icon, title, text }) => (
+          <div
+            key={title}
+            className="flex flex-col items-center gap-2 text-center md:flex-row md:justify-center md:gap-4 md:text-left"
+          >
+            <Icon className="h-6 w-6 shrink-0" strokeWidth={1.6} />
+            <div>
+              <h3 className="text-[13px] font-semibold leading-tight md:text-[15px]">
+                {title}
+              </h3>
+              <p className="mt-1 hidden text-sm text-zinc-600 md:block">
+                {text}
+              </p>
+            </div>
           </div>
-        </div>
-
-        <div className="flex items-center gap-3">
-          <Truck className="h-7 w-7" />
-          <div>
-            <h3 className="font-bold">Worldwide Shipping</h3>
-            <p className="text-sm text-zinc-500">
-              Fast delivery across the globe
-            </p>
-          </div>
-        </div>
-
-        <div className="flex items-center gap-3">
-          <Star className="h-7 w-7" />
-          <div>
-            <h3 className="font-bold">Premium Quality</h3>
-            <p className="text-sm text-zinc-500">
-              Designed for creators and hustlers
-            </p>
-          </div>
-        </div>
-
+        ))}
       </div>
     </section>
   );

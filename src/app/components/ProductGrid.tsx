@@ -1,69 +1,90 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { DM_Serif_Display } from "next/font/google";
 import { products } from "../../data/products";
+
+const serif = DM_Serif_Display({ weight: "400", subsets: ["latin"] });
+
+const price = new Intl.NumberFormat("en-GB", {
+  style: "currency",
+  currency: "GBP",
+});
+
+// Homepage pictures with the background removed (public/cutouts).
+// A product that is not listed here uses its normal first picture.
+const cutouts: Record<string, string> = {
+  "the-hustler-hoodie": "/cutouts/hustler-hoodie-cutout.webp",
+  "the-mindset-beanie": "/cutouts/mindset-beanie-cutout.webp",
+  "mmbm-bomber-jacket": "/cutouts/bomber-jacket-cutout.webp",
+  "mmbm-tank-top": "/cutouts/tank-top-cutout.webp",
+  "mmbm-statement-tees": "/cutouts/statement-tee-cutout.webp",
+};
 
 export default function ProductGrid() {
   return (
     <section
       id="shop"
-      className="bg-white px-5 py-16 text-black sm:px-6 md:py-20"
+      className="scroll-mt-[76px] bg-white py-12 text-black md:py-20"
     >
-      <div className="mx-auto max-w-7xl">
-        <div className="mb-14 text-center md:mb-16">
-          <p className="mb-3 text-xs font-bold uppercase tracking-[0.35em] text-zinc-500">
-            Built for the mindset
-          </p>
+      <div className="mx-auto max-w-7xl px-5 sm:px-6">
+        <h2
+          className={`${serif.className} mb-6 text-4xl leading-none md:mb-10 md:text-5xl`}
+        >
+          The collection
+        </h2>
 
-          <h2 className="text-3xl font-black uppercase tracking-[-0.03em] sm:text-5xl md:text-6xl">
-            Shop Collection
-          </h2>
-        </div>
+        <div className="grid grid-cols-2 gap-x-3 gap-y-8 md:gap-x-5 md:gap-y-12 lg:grid-cols-3">
+          {products.map((product) => {
+            const cutout = cutouts[product.slug];
+            const isMembersTee = product.slug === "mmbm-members-only-tees";
 
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {products.map((product) => (
-            <Link
-              key={product.id}
-              href={`/products/${product.slug}`}
-              className="group overflow-hidden rounded-3xl border border-zinc-200 bg-white transition-all duration-500 hover:-translate-y-1.5 hover:border-zinc-300 hover:shadow-[0_24px_60px_rgba(0,0,0,0.12)]"
-            >
-              <div className="relative aspect-[4/5] overflow-hidden bg-zinc-100">
-                <Image
-                  src={product.images[0]}
-                  alt={product.name}
-                  fill
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-                />
+            // The black Members Only tee is the second picture.
+            const src =
+              cutout ??
+              (isMembersTee ? product.images[1] : undefined) ??
+              product.images[0];
 
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/10 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-              </div>
+            // The beanie is a small item, so it gets more space around it.
+            const isBeanie = product.slug === "the-mindset-beanie";
 
-              <div className="p-5 md:p-6">
-                <p className="mb-3 text-xs font-bold uppercase tracking-[0.32em] text-zinc-400">
-                  {product.category}
+            // The white tank top needs a darker tile to stand out.
+            const tile =
+              product.slug === "mmbm-tank-top" ? "bg-[#D9D9DD]" : "bg-[#EDEDEF]";
+
+            const fit = cutout
+              ? `object-contain ${isBeanie ? "p-[21%]" : "p-[12%]"}`
+              : isMembersTee
+                ? "object-contain p-[4%] mix-blend-multiply"
+                : "object-cover";
+
+            return (
+              <Link
+                key={product.id}
+                href={`/products/${product.slug}`}
+                className="group block"
+              >
+                <div
+                  className={`relative aspect-[4/5] overflow-hidden ${tile}`}
+                >
+                  <Image
+                    src={src}
+                    alt={product.name}
+                    fill
+                    sizes="(max-width: 1024px) 50vw, 33vw"
+                    className={`${fit} transition-transform duration-500 ease-out group-hover:scale-[1.03]`}
+                  />
+                </div>
+
+                <h3 className="mt-3 text-[15px] font-semibold leading-snug">
+                  {product.name}
+                </h3>
+
+                <p className="mt-0.5 text-[15px] text-zinc-600">
+                  {price.format(product.price)}
                 </p>
-
-                <div className="flex items-start justify-between gap-5">
-                  <h3 className="max-w-[70%] text-lg font-black uppercase leading-tight tracking-[-0.02em] sm:text-lg md:text-xl">
-                    {product.name}
-                  </h3>
-
-                  <p className="shrink-0 text-base font-black md:text-lg">
-                    {new Intl.NumberFormat("en-GB", {
-                      style: "currency",
-                      currency: "GBP",
-                    }).format(product.price)}
-                  </p>
-                </div>
-
-                <div className="mt-6 inline-flex items-center gap-2 text-[11px] font-black uppercase tracking-[0.18em] text-zinc-500 transition-all duration-300 group-hover:gap-4 group-hover:text-black">
-                  <span>View Product</span>
-                  <ArrowRight size={16} strokeWidth={2.2} />
-                </div>
-              </div>
-            </Link>
-          ))}
+              </Link>
+            );
+          })}
         </div>
       </div>
     </section>

@@ -1,18 +1,25 @@
 "use client";
 
 import Link from "next/link";
-import { Menu, ShoppingCart, X } from "lucide-react";
+import { DM_Serif_Display } from "next/font/google";
+import { Menu, ShoppingBag, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useCart } from "../context/CartContext";
+
+const serif = DM_Serif_Display({ weight: "400", subsets: ["latin"] });
+
+const links = [
+  { href: "/", label: "Home" },
+  { href: "/#shop", label: "Shop" },
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
+];
 
 export default function Navbar() {
   const { cart } = useCart();
   const [menuOpen, setMenuOpen] = useState(false);
 
-  const cartCount = cart.reduce(
-    (total, item) => total + item.quantity,
-    0
-  );
+  const cartCount = cart.reduce((total, item) => total + item.quantity, 0);
 
   useEffect(() => {
     document.body.style.overflow = menuOpen ? "hidden" : "";
@@ -28,174 +35,116 @@ export default function Navbar() {
 
   return (
     <>
-      <nav className="sticky top-0 z-50 border-b border-white/10 bg-black/85 text-white backdrop-blur-xl">
-        <div className="mx-auto flex h-[76px] max-w-6xl items-center justify-between px-6 lg:px-8">
-          {/* Mobile menu button */}
-          <button
-            type="button"
-            onClick={() => setMenuOpen(true)}
-            className="flex items-center md:hidden"
-            aria-label="Open navigation menu"
-          >
-            <Menu size={24} strokeWidth={1.8} />
-          </button>
+      <nav className="sticky top-0 z-50 border-b border-zinc-200 bg-white text-black">
+        <div className="mx-auto grid h-[76px] max-w-7xl grid-cols-[1fr_auto_1fr] items-center px-3 sm:px-6">
+          <div>
+            {/* Mobile menu button */}
+            <button
+              type="button"
+              onClick={() => setMenuOpen(true)}
+              className="flex h-11 w-11 items-center justify-center md:hidden"
+              aria-label="Open navigation menu"
+            >
+              <Menu size={24} strokeWidth={1.7} />
+            </button>
+
+            {/* Desktop navigation */}
+            <ul className="hidden items-center gap-7 text-[15px] font-medium md:flex">
+              {links.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="py-3 transition-colors duration-300 hover:text-zinc-500"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
 
           {/* Brand */}
           <Link
             href="/"
             onClick={closeMenu}
-            className="text-xl font-black tracking-[0.3em] md:text-[22px]"
+            className={`${serif.className} text-[32px] leading-none md:text-4xl`}
             aria-label="MMBM home"
           >
             MMBM
           </Link>
 
-          {/* Desktop navigation */}
-          <ul className="hidden items-center gap-7 text-[11px] font-bold uppercase tracking-[0.2em] md:flex">
-            <li>
-              <Link
-                href="/"
-                className="transition duration-300 hover:text-zinc-400"
-              >
-                Home
-              </Link>
-            </li>
-
-            <li>
-              <Link
-                href="/#shop"
-                className="transition duration-300 hover:text-zinc-400"
-              >
-                Shop
-              </Link>
-            </li>
-
-            <li>
-              <Link
-                href="/about"
-                className="transition duration-300 hover:text-zinc-400"
-              >
-                About
-              </Link>
-            </li>
-
-            <li>
-              <Link
-                href="/contact"
-                className="transition duration-300 hover:text-zinc-400"
-              >
-                Contact
-              </Link>
-            </li>
-
-            <li>
-              <Link
-                href="/cart"
-                className="relative ml-1 flex items-center gap-2 transition duration-300 hover:text-zinc-400"
-                aria-label={`Shopping cart with ${cartCount} items`}
-              >
-                <ShoppingCart size={17} strokeWidth={1.8} />
-                <span>Cart</span>
+          {/* Cart */}
+          <div className="flex justify-end">
+            <Link
+              href="/cart"
+              className="relative flex h-11 min-w-11 items-center justify-center gap-2 text-[15px] font-medium transition-colors duration-300 hover:text-zinc-500"
+              aria-label={`Shopping cart with ${cartCount} items`}
+            >
+              <span className="relative">
+                <ShoppingBag size={23} strokeWidth={1.7} />
 
                 {cartCount > 0 && (
-                  <span className="absolute -right-4 -top-3 flex h-5 min-w-5 items-center justify-center rounded-full bg-white px-1 text-[9px] font-black text-black">
+                  <span className="absolute -right-2.5 -top-2 flex h-5 min-w-5 items-center justify-center rounded-full bg-black px-1 text-[11px] font-semibold text-white">
                     {cartCount}
                   </span>
                 )}
-              </Link>
-            </li>
-          </ul>
-
-          {/* Mobile cart */}
-          <Link
-            href="/cart"
-            className="relative flex items-center md:hidden"
-            aria-label={`Shopping cart with ${cartCount} items`}
-          >
-            <ShoppingCart size={22} strokeWidth={1.8} />
-
-            {cartCount > 0 && (
-              <span className="absolute -right-3 -top-3 flex h-5 min-w-5 items-center justify-center rounded-full bg-white px-1 text-[9px] font-black text-black">
-                {cartCount}
               </span>
-            )}
-          </Link>
+              <span className="ml-1.5 hidden md:inline">Cart</span>
+            </Link>
+          </div>
         </div>
       </nav>
 
-      {/* Mobile overlay */}
+      {/* Mobile menu */}
       <div
-        className={`fixed inset-0 z-[100] bg-black text-white transition-all duration-300 md:hidden ${
+        className={`fixed inset-0 z-[100] flex flex-col bg-white text-black transition-all duration-300 md:hidden ${
           menuOpen
             ? "visible translate-x-0 opacity-100"
             : "invisible -translate-x-full opacity-0"
         }`}
       >
-        <div className="flex h-[76px] items-center justify-between border-b border-white/10 px-6">
-          <span className="text-xl font-black tracking-[0.3em]">
-            MMBM
-          </span>
-
+        <div className="grid h-[76px] shrink-0 grid-cols-[1fr_auto_1fr] items-center border-b border-zinc-200 px-3">
           <button
             type="button"
             onClick={closeMenu}
+            className="flex h-11 w-11 items-center justify-center"
             aria-label="Close navigation menu"
           >
-            <X size={26} strokeWidth={1.8} />
+            <X size={26} strokeWidth={1.7} />
           </button>
+
+          <span className={`${serif.className} text-[32px] leading-none`}>
+            MMBM
+          </span>
         </div>
 
-        <div className="flex min-h-[calc(100vh-76px)] flex-col justify-between px-6 py-8">
-          <nav>
-            <ul className="space-y-6 text-[28px] font-black uppercase tracking-[-0.03em]">
-              <li>
-                <Link href="/" onClick={closeMenu}>
-                  Home
-                </Link>
-              </li>
+        <ul className={`${serif.className} flex-1 px-6 py-6 text-[40px]`}>
+          {links.map((link) => (
+            <li key={link.href}>
+              <Link
+                href={link.href}
+                onClick={closeMenu}
+                className="block py-1.5 leading-tight"
+              >
+                {link.label}
+              </Link>
+            </li>
+          ))}
 
-              <li>
-                <Link href="/#shop" onClick={closeMenu}>
-                  Shop
-                </Link>
-              </li>
+          <li>
+            <Link
+              href="/cart"
+              onClick={closeMenu}
+              className="block py-1.5 leading-tight"
+            >
+              Cart{cartCount > 0 ? ` (${cartCount})` : ""}
+            </Link>
+          </li>
+        </ul>
 
-              <li>
-                <Link href="/about" onClick={closeMenu}>
-                  About
-                </Link>
-              </li>
-
-              <li>
-                <Link href="/contact" onClick={closeMenu}>
-                  Contact
-                </Link>
-              </li>
-
-              <li>
-                <Link
-                  href="/cart"
-                  onClick={closeMenu}
-                  className="flex items-center gap-3"
-                >
-                  Cart
-
-                  {cartCount > 0 && (
-                    <span className="rounded-full bg-white px-3 py-1 text-xs text-black">
-                      {cartCount}
-                    </span>
-                  )}
-                </Link>
-              </li>
-            </ul>
-          </nav>
-
-          <div className="border-t border-white/10 pt-5">
-            <p className="text-[10px] uppercase tracking-[0.28em] text-zinc-500">
-              Discipline • Patience • Consistency
-            </p>
-          </div>
-        </div>
+        <p className="border-t border-zinc-200 px-6 py-6 text-[15px] text-zinc-600">
+          Discipline. Patience. Consistency.
+        </p>
       </div>
     </>
   );
