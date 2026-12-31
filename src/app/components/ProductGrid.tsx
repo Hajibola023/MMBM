@@ -1,24 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { DM_Serif_Display } from "next/font/google";
+import { cutouts } from "../../data/cutouts";
 import { products } from "../../data/products";
+import { getDiscount } from "../../data/sale";
+import Price from "./Price";
 
 const serif = DM_Serif_Display({ weight: "400", subsets: ["latin"] });
-
-const price = new Intl.NumberFormat("en-GB", {
-  style: "currency",
-  currency: "GBP",
-});
-
-// Homepage pictures with the background removed (public/cutouts).
-// A product that is not listed here uses its normal first picture.
-const cutouts: Record<string, string> = {
-  "the-hustler-hoodie": "/cutouts/hustler-hoodie-cutout.webp",
-  "the-mindset-beanie": "/cutouts/mindset-beanie-cutout.webp",
-  "mmbm-bomber-jacket": "/cutouts/bomber-jacket-cutout.webp",
-  "mmbm-tank-top": "/cutouts/tank-top-cutout.webp",
-  "mmbm-statement-tees": "/cutouts/statement-tee-cutout.webp",
-};
 
 export default function ProductGrid() {
   return (
@@ -73,15 +61,21 @@ export default function ProductGrid() {
                     sizes="(max-width: 1024px) 50vw, 33vw"
                     className={`${fit} transition-transform duration-500 ease-out group-hover:scale-[1.03]`}
                   />
+
+                  {getDiscount(product.slug) > 0 && (
+                    <span className="absolute left-2 top-2 bg-red-700 px-2 py-1 text-[13px] font-semibold leading-none text-white">
+                      {getDiscount(product.slug)}% off
+                    </span>
+                  )}
                 </div>
 
                 <h3 className="mt-3 text-[15px] font-semibold leading-snug">
                   {product.name}
                 </h3>
 
-                <p className="mt-0.5 text-[15px] text-zinc-600">
-                  {price.format(product.price)}
-                </p>
+                <div className="mt-0.5 text-[15px] text-zinc-600">
+                  <Price product={product} />
+                </div>
               </Link>
             );
           })}

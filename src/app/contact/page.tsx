@@ -1,73 +1,73 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import { contactDetails } from "../../data/contact";
+import ContactIcon from "../components/ContactIcon";
+import { serif } from "../fonts";
+
+export const metadata: Metadata = {
+  title: "Contact",
+};
 
 export default function ContactPage() {
   return (
-    <main className="min-h-screen bg-black px-6 py-20 text-white">
-      <div className="mx-auto max-w-4xl">
-        <p className="mb-4 text-sm font-semibold uppercase tracking-[0.35em] text-zinc-400">
-          Get in touch
-        </p>
-
-        <h1 className="mb-8 text-5xl font-black uppercase md:text-7xl">
-          Contact MMBM
+    <main className="bg-white px-5 py-14 text-black md:px-8 md:py-20">
+      <div className="mx-auto max-w-3xl">
+        <h1 className={`${serif.className} text-5xl leading-none md:text-6xl`}>
+          Contact us
         </h1>
 
-        <div className="space-y-8 text-lg leading-8 text-zinc-300">
-          <p>
-            For order support, shipping enquiries, collaborations, or general
-            questions, get in touch with the MMBM team using the contact details
-            below.
-          </p>
+        <p className="mt-6 max-w-xl text-lg leading-8 text-zinc-700">
+          For order support, shipping enquiries, collaborations or general
+          questions, message the MMBM team.
+        </p>
 
-          <div>
-  <h2 className="mb-2 font-black uppercase text-white">Email</h2>
-  <a
-    href="mailto:mmbmshop01@gmail.com"
-    className="text-zinc-300 hover:text-white transition"
-  >
-    mmbmshop01@gmail.com
-  </a>
-</div>
+        <ul className="mt-8 border-t border-zinc-200 md:mt-10">
+          {contactDetails.map((item) => (
+            <li key={item.kind} className="border-b border-zinc-200">
+              <a
+                href={item.href}
+                {...(item.kind === "email"
+                  ? {}
+                  : { target: "_blank", rel: "noopener noreferrer" })}
+                className="group flex items-center gap-4 py-5 md:gap-5"
+              >
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-zinc-300 transition-colors group-hover:border-black group-hover:bg-black group-hover:text-white">
+                  <ContactIcon kind={item.kind} />
+                </span>
+                <span className="min-w-0 flex-1 leading-snug">
+                  <span className="block text-[15px] text-zinc-600">
+                    {item.label}
+                  </span>
+                  <span className="block break-words text-lg font-semibold">
+                    {item.value}
+                  </span>
+                </span>
+                <ArrowUpRight
+                  size={22}
+                  strokeWidth={1.6}
+                  aria-hidden="true"
+                  className="shrink-0 text-zinc-500 transition-colors group-hover:text-black"
+                />
+              </a>
+            </li>
+          ))}
+        </ul>
 
-<div>
-  <h2 className="mb-2 font-black uppercase text-white">Instagram</h2>
-  <a
-    href="https://instagram.com/mmbm_shop"
-    target="_blank"
-    rel="noopener noreferrer"
-    className="text-zinc-300 hover:text-white transition"
-  >
-    @mmbm_shop
-  </a>
-</div>
-
-<div>
-  <h2 className="mb-2 font-black uppercase text-white">WhatsApp</h2>
-  <a
-    href="https://wa.me/447376957309"
-    target="_blank"
-    rel="noopener noreferrer"
-    className="text-zinc-300 hover:text-white transition"
-  >
-    +44 7376 957309
-  </a>
-</div>
-
-          <div>
-            <h2 className="mb-2 font-black uppercase text-white">Returns</h2>
-            <p>
-              Returns are accepted within 14 days of delivery, provided items
-              are unworn, unwashed, and returned in their original condition
-              with all tags attached.
-            </p>
-          </div>
-        </div>
+        <h2 className={`${serif.className} mt-12 text-3xl leading-none md:mt-14`}>
+          Returns
+        </h2>
+        <p className="mt-4 max-w-xl text-lg leading-8 text-zinc-700">
+          Returns are accepted within 14 days of delivery, provided items are
+          unworn, unwashed, and returned in their original condition with all
+          tags attached.
+        </p>
 
         <Link
           href="/#shop"
-          className="mt-12 inline-block rounded-full bg-white px-8 py-4 font-bold uppercase tracking-wider text-black transition hover:bg-zinc-200"
+          className="mt-10 inline-flex h-12 items-center bg-black px-7 font-semibold text-white hover:bg-zinc-800"
         >
-          Shop Collection
+          Shop the collection
         </Link>
       </div>
     </main>

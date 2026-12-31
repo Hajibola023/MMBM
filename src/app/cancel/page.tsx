@@ -1,9 +1,10 @@
 import Link from "next/link";
+import { serif } from "../fonts";
 
 export default function CancelPage() {
   return (
-    <main className="min-h-screen flex flex-col items-center justify-center bg-white text-black">
-      <h1 className="text-5xl font-black mb-6">
+    <main className="min-h-[60vh] px-6 flex flex-col items-center justify-center bg-white text-black">
+      <h1 className={`${serif.className} mb-6 text-center text-4xl leading-tight md:text-5xl`}>
         Payment Cancelled
       </h1>
 
@@ -13,7 +14,7 @@ export default function CancelPage() {
 
       <Link
         href="/cart"
-        className="rounded-full bg-black px-8 py-4 text-white font-bold hover:bg-zinc-800 transition"
+        className="bg-black px-8 py-4 text-white font-semibold hover:bg-zinc-800 transition"
       >
         Return to Cart
       </Link>

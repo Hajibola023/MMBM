@@ -75,11 +75,11 @@ export default function ProductOptions({
         >
           <div className="flex items-start justify-between gap-4">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-zinc-400">
+              <p className="text-sm font-semibold text-zinc-400">
                 Added to cart
               </p>
 
-              <p className="mt-2 text-lg font-black">
+              <p className="mt-2 text-lg font-semibold">
                 {name}
               </p>
 
@@ -100,7 +100,7 @@ export default function ProductOptions({
 
           <Link
             href="/cart"
-            className="mt-5 block rounded-full bg-white px-5 py-3 text-center text-xs font-black uppercase tracking-[0.18em] text-black transition hover:bg-zinc-200"
+            className="mt-5 block rounded-full bg-white px-5 py-3 text-center text-sm font-semibold text-black transition hover:bg-zinc-200"
           >
             View Cart
           </Link>
@@ -108,7 +108,7 @@ export default function ProductOptions({
       )}
 
       <div className="mt-10">
-        <h2 className="mb-4 text-sm font-black uppercase tracking-widest">
+        <h2 className="mb-4 text-sm font-semibold">
           Gender
         </h2>
 
@@ -131,7 +131,7 @@ export default function ProductOptions({
       </div>
 
       <div className="mt-10">
-        <h2 className="mb-4 text-sm font-black uppercase tracking-widest">
+        <h2 className="mb-4 text-sm font-semibold">
           Colours
         </h2>
 
@@ -154,7 +154,7 @@ export default function ProductOptions({
       </div>
 
       <div className="mt-10">
-        <h2 className="mb-4 text-sm font-black uppercase tracking-widest">
+        <h2 className="mb-4 text-sm font-semibold">
           Sizes
         </h2>
 
@@ -164,7 +164,7 @@ export default function ProductOptions({
               key={size}
               type="button"
               onClick={() => setSelectedSize(size)}
-              className={`min-w-12 rounded-lg border px-4 py-3 text-sm font-bold transition ${
+              className={`min-w-12 rounded-lg border px-4 py-3 text-sm font-semibold transition ${
                 selectedSize === size
                   ? "border-black bg-black text-white"
                   : "border-zinc-300 bg-white text-black hover:border-black"
@@ -180,7 +180,7 @@ export default function ProductOptions({
         type="button"
         disabled={!readyToAdd}
         onClick={handleAddToCart}
-        className={`mt-12 w-full rounded-full px-8 py-5 text-sm font-black uppercase tracking-[0.2em] transition ${
+        className={`mt-12 w-full px-8 py-5 text-sm font-semibold transition ${
           readyToAdd
             ? "bg-black text-white hover:bg-zinc-800"
             : "cursor-not-allowed bg-zinc-300 text-zinc-500"

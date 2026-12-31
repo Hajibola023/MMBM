@@ -5,7 +5,7 @@ const serif = DM_Serif_Display({ weight: "400", subsets: ["latin"] });
 
 export default function AboutPage() {
   return (
-    <main className="min-h-screen bg-white px-5 py-16 text-black md:px-8 md:py-28">
+    <main className="bg-white px-5 py-16 text-black md:px-8 md:py-28">
       <div className="mx-auto max-w-3xl">
         <h1
           className={`${serif.className} mb-8 text-5xl leading-none md:text-7xl`}

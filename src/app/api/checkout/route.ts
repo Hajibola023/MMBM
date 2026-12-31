@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import Stripe from "stripe";
 import { stripe } from "@/lib/stripe";
 import { products } from "@/data/products";
+import { getPrice } from "@/data/sale";
 
 type CheckoutItem = {
   slug: string;
@@ -98,7 +99,7 @@ export async function POST(request: Request) {
             },
 
             unit_amount: Math.round(
-              product.price * 100
+              getPrice(product) * 100
             ),
           },
 

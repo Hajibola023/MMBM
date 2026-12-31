@@ -1,7 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
+import { serif } from "../../fonts";
 import { notFound } from "next/navigation";
 import { products } from "../../../data/products";
+import { getPrice } from "../../../data/sale";
+import Price from "../../components/Price";
 import ProductOptions from "../../components/ProductOptions";
 
 type ProductPageProps = {
@@ -22,11 +25,11 @@ export default async function ProductPage({
   }
 
   return (
-    <main className="min-h-screen bg-white px-6 py-10 text-black">
+    <main className="bg-white px-6 py-10 text-black">
       <div className="mx-auto max-w-7xl">
         <Link
           href="/"
-          className="mb-10 inline-block text-sm font-bold uppercase tracking-widest text-zinc-500 hover:text-black"
+          className="mb-10 inline-block text-sm font-semibold text-zinc-500 hover:text-black"
         >
           ← Back to Collection
         </Link>
@@ -50,23 +53,23 @@ export default async function ProductPage({
           </div>
 
           <div className="lg:sticky lg:top-10">
-            <p className="mb-2 text-xs font-bold uppercase tracking-[0.3em] text-zinc-500">
+            <p className="mb-2 text-sm font-semibold text-zinc-500">
               {product.category}
             </p>
 
-            <h1 className="text-5xl font-black uppercase">
+            <h1 className={`${serif.className} text-4xl leading-tight md:text-5xl`}>
               {product.name}
             </h1>
 
-            <p className="mt-6 text-3xl font-bold">
-              £{product.price}
-            </p>
+            <div className="mt-6 text-3xl font-semibold">
+              <Price product={product} />
+            </div>
 
             <ProductOptions
              id={product.id}
              slug={product.slug}
              name={product.name}
-             price={product.price}
+             price={getPrice(product)}
              image={product.images[0]}
              colors={product.colors}
              sizes={product.sizes}

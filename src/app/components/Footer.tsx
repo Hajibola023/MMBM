@@ -1,83 +1,106 @@
 import Image from "next/image";
 import Link from "next/link";
-import { DM_Serif_Display } from "next/font/google";
+import { contactDetails } from "../../data/contact";
+import { serif } from "../fonts";
+import ContactIcon from "./ContactIcon";
 
-const serif = DM_Serif_Display({ weight: "400", subsets: ["latin"] });
+const links = [
+  { href: "/", label: "Home" },
+  { href: "/#shop", label: "Shop" },
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
+];
 
 export default function Footer() {
   return (
     <footer className="bg-black text-white">
-      <div className="mx-auto max-w-7xl px-5 pb-6 pt-9 sm:px-6 md:pb-8 md:pt-20">
-        <div className="grid grid-cols-[auto_1fr] gap-x-12 gap-y-7 md:grid-cols-[2fr_1fr_1fr] md:gap-12">
+      <div className="mx-auto max-w-7xl px-5 pb-6 pt-10 sm:px-6 md:pb-8 md:pt-16">
+        <div className="grid gap-7 md:grid-cols-[1.5fr_0.8fr_1.3fr] md:gap-12">
           {/* Brand */}
-          <div className="col-span-2 md:col-span-1">
-            <div className="flex items-center gap-3 md:gap-4">
-              <div className="relative h-11 w-11 shrink-0 md:h-14 md:w-14 overflow-hidden rounded-full">
-                <Image
-                  src="/campaign/ika-nation-logo.png"
-                  alt="IKA Nation logo"
-                  fill
-                  sizes="56px"
-                  className="object-contain"
-                />
-              </div>
-              <h2 className={`${serif.className} text-4xl leading-none md:text-5xl`}>
-                MMBM
-              </h2>
+          <div>
+            <div className="flex items-center gap-4">
+              <Image
+                src="/logo/mmbm-logo-white.png"
+                alt="MMBM London"
+                width={960}
+                height={438}
+                sizes="170px"
+                className="h-[62px] w-auto md:h-[76px]"
+              />
+              <span aria-hidden="true" className="h-11 w-px bg-zinc-700" />
+              <Image
+                src="/campaign/ika-nation-logo.png"
+                alt="IKA Nation logo"
+                width={56}
+                height={56}
+                className="h-12 w-12 md:h-14 md:w-14"
+              />
             </div>
 
-            <p className="mt-3 max-w-sm text-[15px] leading-6 text-zinc-300 md:mt-5 md:text-base md:leading-7">
+            <p className="mt-5 max-w-xs text-[15px] leading-6 text-zinc-300 md:text-base md:leading-7">
               Premium streetwear built for dream chasers, creators and
               entrepreneurs.
             </p>
           </div>
 
           {/* Quick links */}
-          <div>
-            <h3 className="mb-1 text-[15px] font-semibold md:mb-2 md:text-base">Quick links</h3>
+          <nav aria-label="Footer">
+            <h2 className={`${serif.className} text-2xl leading-none`}>
+              Quick links
+            </h2>
 
-            <div className="text-[15px] text-zinc-300 md:text-base">
-              <Link href="/" className="block py-1.5 transition-colors hover:text-white">
-                Home
-              </Link>
-              <Link href="/#shop" className="block py-1.5 transition-colors hover:text-white">
-                Shop
-              </Link>
-              <Link href="/about" className="block py-1.5 transition-colors hover:text-white">
-                About
-              </Link>
-              <Link href="/contact" className="block py-1.5 transition-colors hover:text-white">
-                Contact
-              </Link>
-            </div>
-          </div>
+            <ul className="mt-2 flex gap-x-7 text-[15px] md:mt-4 md:block md:text-base">
+              {links.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="inline-block py-2 text-zinc-300 underline-offset-4 transition-colors hover:text-white hover:underline"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
 
           {/* Contact */}
           <div>
-            <h3 className="mb-1 text-[15px] font-semibold md:mb-2 md:text-base">Contact</h3>
+            <h2 className={`${serif.className} text-2xl leading-none`}>
+              Contact us
+            </h2>
 
-            <div className="text-[15px] text-zinc-300 md:text-base">
-              <a
-                href="mailto:mmbmshop01@gmail.com"
-                className="block py-1.5 transition-colors hover:text-white"
-              >
-                mmbmshop01@gmail.com
-              </a>
-              <a
-                href="https://instagram.com/mmbm_shop"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="block py-1.5 transition-colors hover:text-white"
-              >
-                Instagram @mmbm_shop
-              </a>
-            </div>
+            <ul className="mt-3 md:mt-4">
+              {contactDetails.map((item) => (
+                <li key={item.kind}>
+                  <a
+                    href={item.href}
+                    {...(item.kind === "email"
+                      ? {}
+                      : { target: "_blank", rel: "noopener noreferrer" })}
+                    className="group flex items-center gap-4 py-1.5 md:py-2"
+                  >
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-zinc-700 transition-colors group-hover:border-white group-hover:bg-white group-hover:text-black">
+                      <ContactIcon kind={item.kind} />
+                    </span>
+                    <span className="min-w-0 leading-snug">
+                      <span className="block text-sm text-zinc-400">
+                        {item.label}
+                      </span>
+                      <span className="block break-words text-[15px] underline-offset-4 group-hover:underline md:text-base">
+                        {item.value}
+                      </span>
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
 
-        <p className="mt-7 border-t border-zinc-800 pt-5 md:mt-12 md:pt-6 text-sm text-zinc-400">
-          © 2026 MMBM. Built for the mindset.
-        </p>
+        <div className="mt-8 flex flex-col gap-1 border-t border-zinc-800 pt-5 text-sm text-zinc-400 md:mt-12 md:flex-row md:justify-between md:pt-6">
+          <p>© 2026 MMBM London</p>
+          <p>Discipline. Patience. Consistency.</p>
+        </div>
       </div>
     </footer>
   );

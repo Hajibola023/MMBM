@@ -2,7 +2,9 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { serif } from "../fonts";
 import { useState } from "react";
+import { getPriceBySlug } from "../../data/sale";
 import { useCart } from "../context/CartContext";
 
 const LOCAL_SHIPPING = 6;
@@ -25,12 +27,18 @@ const shippingCountries = [
 
 export default function CartPage() {
   const {
-    cart,
+    cart: savedCart,
     increaseQuantity,
     decreaseQuantity,
     removeFromCart,
     clearCart,
   } = useCart();
+
+  // Always use today's price, so an old saved cart matches what Stripe charges.
+  const cart = savedCart.map((item) => ({
+    ...item,
+    price: getPriceBySlug(item.slug) ?? item.price,
+  }));
 
   const [shippingCountry, setShippingCountry] = useState("GB");
   const [isCheckingOut, setIsCheckingOut] = useState(false);
@@ -88,17 +96,17 @@ export default function CartPage() {
   }
 
   return (
-    <main className="min-h-screen bg-white px-5 py-10 text-black sm:px-6">
+    <main className="bg-white px-5 py-10 text-black sm:px-6">
       <div className="mx-auto max-w-6xl">
         <Link
           href="/#shop"
-          className="text-xs font-bold uppercase tracking-[0.2em] text-zinc-600 transition hover:text-black"
+          className="text-sm font-semibold text-zinc-600 transition hover:text-black"
         >
           ← Continue Shopping
         </Link>
 
         <div className="mt-8 flex items-end justify-between gap-6">
-          <h1 className="text-3xl font-black uppercase tracking-[-0.03em] sm:text-5xl">
+          <h1 className={`${serif.className} text-4xl leading-none md:text-5xl`}>
             Shopping Cart
           </h1>
 
@@ -106,7 +114,7 @@ export default function CartPage() {
             <button
               type="button"
               onClick={clearCart}
-              className="text-xs font-bold uppercase tracking-[0.15em] text-zinc-500 transition hover:text-black"
+              className="text-sm font-semibold text-zinc-500 transition hover:text-black"
             >
               Clear Cart
             </button>
@@ -119,7 +127,7 @@ export default function CartPage() {
 
             <Link
               href="/#shop"
-              className="mt-6 inline-block rounded-full bg-black px-7 py-4 text-sm font-bold uppercase tracking-[0.15em] text-white transition hover:bg-zinc-800"
+              className="mt-6 inline-block bg-black px-7 py-4 text-sm font-semibold text-white transition hover:bg-zinc-800"
             >
               Shop Collection
             </Link>
@@ -144,7 +152,7 @@ export default function CartPage() {
                     />
 
                     <div>
-                      <h2 className="text-lg font-black uppercase sm:text-xl">
+                      <h2 className="text-lg font-semibold sm:text-xl">
                         {item.name}
                       </h2>
 
@@ -154,7 +162,7 @@ export default function CartPage() {
                         <p>Size: {item.size}</p>
                       </div>
 
-                      <p className="mt-4 font-black">
+                      <p className="mt-4 font-semibold">
                         £{item.price.toFixed(2)}
                       </p>
 
@@ -168,7 +176,7 @@ export default function CartPage() {
                             item.gender
                           )
                         }
-                        className="mt-4 text-xs font-bold uppercase tracking-[0.15em] text-zinc-500 transition hover:text-black"
+                        className="mt-4 text-sm font-semibold text-zinc-500 transition hover:text-black"
                       >
                         Remove
                       </button>
@@ -186,13 +194,13 @@ export default function CartPage() {
                               item.gender
                             )
                           }
-                          className="px-4 py-2 text-lg font-bold"
+                          className="px-4 py-2 text-lg font-semibold"
                           aria-label={`Decrease quantity of ${item.name}`}
                         >
                           −
                         </button>
 
-                        <span className="min-w-10 text-center font-bold">
+                        <span className="min-w-10 text-center font-semibold">
                           {item.quantity}
                         </span>
 
@@ -206,14 +214,14 @@ export default function CartPage() {
                               item.gender
                             )
                           }
-                          className="px-4 py-2 text-lg font-bold"
+                          className="px-4 py-2 text-lg font-semibold"
                           aria-label={`Increase quantity of ${item.name}`}
                         >
                           +
                         </button>
                       </div>
 
-                      <p className="text-lg font-black sm:text-xl">
+                      <p className="text-lg font-semibold sm:text-xl">
                         £{lineTotal.toFixed(2)}
                       </p>
                     </div>
@@ -227,7 +235,7 @@ export default function CartPage() {
                 <div>
                   <label
                     htmlFor="shippingCountry"
-                    className="text-xs font-black uppercase tracking-[0.18em] text-zinc-500"
+                    className="text-sm font-semibold text-zinc-500"
                   >
                     Delivery Country
                   </label>
@@ -251,7 +259,7 @@ export default function CartPage() {
                 <div className="mt-7 space-y-4 border-t border-zinc-200 pt-6">
                   <div className="flex items-center justify-between text-sm">
                     <span className="text-zinc-500">Subtotal</span>
-                    <span className="font-bold">
+                    <span className="font-semibold">
                       £{subtotal.toFixed(2)}
                     </span>
                   </div>
@@ -264,17 +272,17 @@ export default function CartPage() {
                         : "International Shipping"}
                     </span>
 
-                    <span className="font-bold">
+                    <span className="font-semibold">
                       £{shippingFee.toFixed(2)}
                     </span>
                   </div>
 
                   <div className="flex items-center justify-between border-t border-zinc-200 pt-5">
-                    <h2 className="text-xl font-black uppercase">
+                    <h2 className="text-xl font-semibold">
                       Total
                     </h2>
 
-                    <p className="text-2xl font-black">
+                    <p className="text-2xl font-semibold">
                       £{total.toFixed(2)}
                     </p>
                   </div>
@@ -284,7 +292,7 @@ export default function CartPage() {
                   type="button"
                   onClick={handleCheckout}
                   disabled={isCheckingOut}
-                  className={`mt-7 w-full rounded-full px-8 py-4 text-sm font-black uppercase tracking-[0.18em] text-white transition ${
+                  className={`mt-7 w-full px-8 py-4 text-sm font-semibold text-white transition ${
                     isCheckingOut
                       ? "cursor-wait bg-zinc-500"
                       : "bg-black hover:bg-zinc-800"

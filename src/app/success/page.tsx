@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { serif } from "../fonts";
 import { CheckCircle2 } from "lucide-react";
 import { stripe } from "@/lib/stripe";
 
@@ -22,8 +23,8 @@ export default async function SuccessPage({
 
   if (!sessionId) {
     return (
-      <main className="flex min-h-screen flex-col items-center justify-center bg-white px-6 text-center text-black">
-        <h1 className="text-3xl font-black uppercase sm:text-4xl">
+      <main className="flex min-h-[60vh] flex-col items-center justify-center bg-white px-6 text-center text-black">
+        <h1 className={`${serif.className} text-4xl leading-tight md:text-5xl`}>
           Order Not Verified
         </h1>
 
@@ -33,7 +34,7 @@ export default async function SuccessPage({
 
         <Link
           href="/cart"
-          className="mt-8 rounded-full bg-black px-8 py-4 text-sm font-bold uppercase tracking-[0.15em] text-white transition hover:bg-zinc-800"
+          className="mt-8 bg-black px-8 py-4 text-sm font-semibold text-white transition hover:bg-zinc-800"
         >
           Return to Cart
         </Link>
@@ -48,8 +49,8 @@ export default async function SuccessPage({
 
     if (session.payment_status !== "paid") {
       return (
-        <main className="flex min-h-screen flex-col items-center justify-center bg-white px-6 text-center text-black">
-          <h1 className="text-3xl font-black uppercase sm:text-4xl">
+        <main className="flex min-h-[60vh] flex-col items-center justify-center bg-white px-6 text-center text-black">
+          <h1 className={`${serif.className} text-4xl leading-tight md:text-5xl`}>
             Payment Not Confirmed
           </h1>
 
@@ -59,7 +60,7 @@ export default async function SuccessPage({
 
           <Link
             href="/cart"
-            className="mt-8 rounded-full bg-black px-8 py-4 text-sm font-bold uppercase tracking-[0.15em] text-white transition hover:bg-zinc-800"
+            className="mt-8 bg-black px-8 py-4 text-sm font-semibold text-white transition hover:bg-zinc-800"
           >
             Return to Cart
           </Link>
@@ -97,7 +98,7 @@ export default async function SuccessPage({
         : session.id;
 
     return (
-      <main className="min-h-screen bg-white px-5 py-16 text-black sm:px-6">
+      <main className="bg-white px-5 py-16 text-black sm:px-6">
         <div className="mx-auto max-w-3xl">
           <div className="text-center">
             <CheckCircle2
@@ -106,11 +107,11 @@ export default async function SuccessPage({
               className="mx-auto"
             />
 
-            <p className="mt-6 text-xs font-bold uppercase tracking-[0.3em] text-zinc-500">
+            <p className="mt-6 text-sm font-semibold text-zinc-500">
               Order Confirmed
             </p>
 
-            <h1 className="mt-4 text-4xl font-black uppercase tracking-[-0.04em] sm:text-5xl">
+            <h1 className={`${serif.className} text-4xl leading-tight md:text-5xl`}>
               Payment Successful
             </h1>
 
@@ -123,28 +124,28 @@ export default async function SuccessPage({
           <div className="mt-10 overflow-hidden rounded-3xl border border-zinc-200 bg-white">
             <div className="grid gap-6 border-b border-zinc-200 p-6 sm:grid-cols-2 sm:p-8">
               <div>
-                <p className="text-xs font-bold uppercase tracking-[0.2em] text-zinc-500">
+                <p className="text-sm font-semibold text-zinc-500">
                   Amount Paid
                 </p>
 
-                <p className="mt-2 text-3xl font-black">
+                <p className="mt-2 text-3xl font-semibold">
                   {formatGBP(total)}
                 </p>
               </div>
 
               <div className="sm:text-right">
-                <p className="text-xs font-bold uppercase tracking-[0.2em] text-zinc-500">
+                <p className="text-sm font-semibold text-zinc-500">
                   Payment Status
                 </p>
 
-                <p className="mt-2 font-black uppercase text-green-700">
+                <p className="mt-2 font-semibold text-green-700">
                   Paid
                 </p>
               </div>
             </div>
 
             <div className="border-b border-zinc-200 p-6 sm:p-8">
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-zinc-500">
+              <p className="text-sm font-semibold text-zinc-500">
                 Order Reference
               </p>
 
@@ -155,13 +156,13 @@ export default async function SuccessPage({
 
             {(customerName || customerEmail || customerPhone) && (
               <div className="border-b border-zinc-200 p-6 sm:p-8">
-                <p className="text-xs font-bold uppercase tracking-[0.2em] text-zinc-500">
+                <p className="text-sm font-semibold text-zinc-500">
                   Customer Details
                 </p>
 
                 <div className="mt-4 space-y-1">
                   {customerName && (
-                    <p className="font-bold">
+                    <p className="font-semibold">
                       {customerName}
                     </p>
                   )}
@@ -183,13 +184,13 @@ export default async function SuccessPage({
 
             {shippingDetails && (
               <div className="border-b border-zinc-200 p-6 sm:p-8">
-                <p className="text-xs font-bold uppercase tracking-[0.2em] text-zinc-500">
+                <p className="text-sm font-semibold text-zinc-500">
                   Delivery Address
                 </p>
 
                 <div className="mt-4 text-sm leading-6 text-zinc-600">
                   {shippingDetails.name && (
-                    <p className="font-bold text-black">
+                    <p className="font-semibold text-black">
                       {shippingDetails.name}
                     </p>
                   )}
@@ -221,7 +222,7 @@ export default async function SuccessPage({
 
             {lineItems.length > 0 && (
               <div className="border-b border-zinc-200 p-6 sm:p-8">
-                <p className="text-xs font-bold uppercase tracking-[0.2em] text-zinc-500">
+                <p className="text-sm font-semibold text-zinc-500">
                   Order Summary
                 </p>
 
@@ -232,7 +233,7 @@ export default async function SuccessPage({
                       className="flex items-start justify-between gap-6"
                     >
                       <div>
-                        <p className="font-bold">
+                        <p className="font-semibold">
                           {item.description}
                         </p>
 
@@ -241,7 +242,7 @@ export default async function SuccessPage({
                         </p>
                       </div>
 
-                      <p className="shrink-0 font-black">
+                      <p className="shrink-0 font-semibold">
                         {formatGBP(item.amount_total)}
                       </p>
                     </div>
@@ -263,11 +264,11 @@ export default async function SuccessPage({
                 </div>
 
                 <div className="flex items-center justify-between border-t border-zinc-200 pt-4">
-                  <span className="font-black uppercase">
+                  <span className="font-semibold">
                     Total Paid
                   </span>
 
-                  <span className="text-xl font-black">
+                  <span className="text-xl font-semibold">
                     {formatGBP(total)}
                   </span>
                 </div>
@@ -288,14 +289,14 @@ export default async function SuccessPage({
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center">
             <Link
               href="/"
-              className="rounded-full bg-black px-8 py-4 text-center text-sm font-bold uppercase tracking-[0.15em] text-white transition hover:bg-zinc-800"
+              className="bg-black px-8 py-4 text-center text-sm font-semibold text-white transition hover:bg-zinc-800"
             >
               Continue Shopping
             </Link>
 
             <Link
               href="/contact"
-              className="rounded-full border border-zinc-300 px-8 py-4 text-center text-sm font-bold uppercase tracking-[0.15em] transition hover:border-black"
+              className="border border-zinc-300 px-8 py-4 text-center text-sm font-semibold transition hover:border-black"
             >
               Contact Support
             </Link>
@@ -310,8 +311,8 @@ export default async function SuccessPage({
     );
 
     return (
-      <main className="flex min-h-screen flex-col items-center justify-center bg-white px-6 text-center text-black">
-        <h1 className="text-3xl font-black uppercase sm:text-4xl">
+      <main className="flex min-h-[60vh] flex-col items-center justify-center bg-white px-6 text-center text-black">
+        <h1 className={`${serif.className} text-4xl leading-tight md:text-5xl`}>
           Verification Failed
         </h1>
 
@@ -321,7 +322,7 @@ export default async function SuccessPage({
 
         <Link
           href="/"
-          className="mt-8 rounded-full bg-black px-8 py-4 text-sm font-bold uppercase tracking-[0.15em] text-white transition hover:bg-zinc-800"
+          className="mt-8 bg-black px-8 py-4 text-sm font-semibold text-white transition hover:bg-zinc-800"
         >
           Return Home
         </Link>
